@@ -403,7 +403,8 @@
       text-transform: uppercase;
     }
     .form-field input[type="text"],
-    .form-field input[type="email"] {
+    .form-field input[type="email"],
+    .form-field textarea {
       width: 100%;
       min-height: 50px;
       padding: 0 15px;
@@ -415,6 +416,19 @@
       font-size: 15px;
       outline: none;
       transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .form-field textarea {
+      min-height: 150px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .optional-label {
+      opacity: .60;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
     }
     .form-field input:focus {
       border-color: rgba(213,161,43,.75);
@@ -1308,6 +1322,64 @@
         0 0 30px rgba(225,173,47,.10);
     }
 
+    .ticket-sales {
+      scroll-margin-top: 96px;
+      margin: clamp(20px, 2.8vw, 36px) 0 clamp(42px, 5vw, 68px);
+      padding: clamp(22px, 3vw, 36px) 0;
+      border-top: 1px solid rgba(255,255,255,.11);
+      border-bottom: 1px solid rgba(255,255,255,.11);
+    }
+    .ticket-sales-link {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 30px !important;
+      width: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #e8bd4c !important;
+      font-family: "Space Grotesk", "Manrope", sans-serif;
+      font-size: clamp(42px, 5.2vw, 82px) !important;
+      font-weight: 600 !important;
+      line-height: .94 !important;
+      letter-spacing: -.055em !important;
+      text-transform: uppercase;
+    }
+    .ticket-sales-link:hover {
+      transform: none !important;
+      background: transparent !important;
+      color: #f2c14e !important;
+      box-shadow: none !important;
+    }
+    .ticket-arrow {
+      flex: 0 0 auto;
+      font-size: 1.15em;
+      line-height: 1;
+      transition: transform .22s ease;
+    }
+    .ticket-sales-link:hover .ticket-arrow {
+      transform: translateX(10px);
+    }
+    .ticket-sales-source {
+      margin-top: 15px;
+      color: #94877f;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .partner-cta-row {
+      margin-top: 22px !important;
+    }
+    #partner-form {
+      scroll-margin-top: 96px;
+    }
+
     .orbital {
       filter: drop-shadow(0 26px 70px rgba(225,173,47,.08));
     }
@@ -1450,7 +1522,8 @@
     .form-field label,
     .form-label { color: #c7bbb6; font-weight: 600; }
     .form-field input[type="text"],
-    .form-field input[type="email"] {
+    .form-field input[type="email"],
+    .form-field textarea {
       border: 1px solid rgba(255,255,255,.10);
       background: #0b0b0b;
       color: #f3eee9;
@@ -1570,6 +1643,15 @@
         font-size: clamp(38px, 12vw, 56px);
         line-height: .98;
       }
+      .ticket-sales {
+        margin-top: 18px;
+        margin-bottom: 44px;
+      }
+      .ticket-sales-link {
+        align-items: flex-start !important;
+        gap: 14px !important;
+        font-size: clamp(34px, 12vw, 54px) !important;
+      }
       .role-definition {
         padding: 18px;
       }
@@ -1599,7 +1681,7 @@
           <a href="#project">Project</a>
           <a href="#team">Team</a>
           <a href="#partners">Partners</a>
-          <a href="#registration-form">Register</a>
+          <a href="#tickets">Tickets</a>
           <a class="button primary nav-cta" href="#contact">Contact</a>
         </nav>
       </div>
@@ -1610,6 +1692,14 @@
         <div class="wrap hero-grid">
           <div>
             <div class="eyebrow reveal"><span><span class="welcome-word">WELCOME!</span> to Ecology of Attention · a live laboratory, exhibition and participatory experience</span><span class="eyebrow-wire" aria-hidden="true"></span></div>
+
+            <div id="tickets" class="ticket-sales reveal">
+              <a class="ticket-sales-link" href="https://hetwildewesten.nl/voorstelling/ecology-of-attention/" target="_blank" rel="noopener">
+                <span>TICKET SALES</span>
+                <span class="ticket-arrow" aria-hidden="true">→</span>
+              </a>
+              <div class="ticket-sales-source">Het Wilde Westen · Utrecht</div>
+            </div>
             
             <h1 class="reveal">What happens when <span class="glow-word">attention</span> becomes material through live piano?</h1>
             <section class="attention-invitation reveal" aria-labelledby="attention-invitation">
@@ -1647,24 +1737,15 @@
                 </article>
               </div>
 
-              <p>
-                <a href="#registration-form" data-registration-role="Participant">
-                  Become a participant
-                </a>
-                <a href="#registration-form" data-registration-role="Audience visitor">
-                  Audience visitor
-                </a>
-                <a href="#registration-form" data-registration-role="Partner">
-                  Become a partner
-                </a>
+              <p class="partner-cta-row">
+                <a href="#partner-form">Become a partner</a>
               </p>
 
               
 
               <p><small>
-                Opening hours, session language and participation details will be
-                confirmed by email. Your place is reserved after confirmation.
-                Recording and exhibition use will be agreed with you beforehand.
+                Tickets and practical visitor information are available via Het Wilde Westen.
+                Recording and exhibition use for active participants will be agreed beforehand.
               </small></p>
             </section>
             <p class="hero-copy reveal">
@@ -1758,57 +1839,52 @@
             <div class="step"><span class="material-symbols-outlined step-icon" aria-hidden="true">auto_awesome</span><strong>Translation</strong><span>Software converts the session into responsive visual form.</span></div>
             <div class="step"><span class="material-symbols-outlined step-icon" aria-hidden="true">gesture</span><strong>Trace</strong><span>A unique artwork, video or archive element remains.</span></div>
           </div>
-          <form id="registration-form" class="registration-form" action="https://formsubmit.co/ecology.attention@gmail.com" method="POST">
-                <input id="registration-subject" type="hidden" name="_subject" value="New Ecology of Attention registration — 17 January 2027">
+          <form id="partner-form" class="registration-form partner-form" action="https://formsubmit.co/ecology.attention@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Ecology of Attention — PARTNER / COLLABORATION">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_url" value="https://ecologyattention.nl/">
-                <input type="hidden" name="_next" value="https://ecologyattention.nl/?registered=1#registration-form">
-                <input type="hidden" name="_autoresponse" value="Thank you for registering for Ecology of Attention on 17 January 2027. We received your details and will contact you with the practical information and available times.">
+                <input type="hidden" name="_next" value="https://ecologyattention.nl/?partner=1#partner-form">
+                <input type="hidden" name="_autoresponse" value="Thank you for your interest in collaborating with Ecology of Attention. We received your message and will contact you by email.">
+                <input type="hidden" name="Request type" value="Partner / Collaboration">
                 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-                <h3>Register for 17 January</h3>
-                <p class="form-intro">Choose how you would like to join: as an audience visitor, an active participant / co-creator, or a project partner.</p>
+                <h3>Partner / collaborate with us</h3>
+                <p class="form-intro">For organisations and individuals interested in collaborating with Ecology of Attention through technical expertise, production, research, venue access, communication, financial support or another in-kind contribution.</p>
 
                 <div class="form-grid">
                   <div class="form-field">
-                    <label for="registration-name">Name</label>
-                    <input id="registration-name" type="text" name="Name" autocomplete="name" required>
+                    <label for="partner-name">Name</label>
+                    <input id="partner-name" type="text" name="Name" autocomplete="name" required>
                   </div>
 
                   <div class="form-field">
-                    <label for="registration-email">Email</label>
-                    <input id="registration-email" type="email" name="email" autocomplete="email" required>
+                    <label for="partner-email">Email</label>
+                    <input id="partner-email" type="email" name="email" autocomplete="email" required>
                   </div>
 
                   <div class="form-field full">
-                    <span class="form-label">I would like to join as</span>
-                    <div class="choice-row">
-                      <label class="choice"><input type="radio" name="Role" value="Participant" required> Participant / co-creator</label>
-                      <label class="choice"><input type="radio" name="Role" value="Audience visitor" required> Audience visitor</label>
-                      <label class="choice"><input type="radio" name="Role" value="Partner" required> Partner</label>
-                    </div>
+                    <label for="partner-organisation">Organisation / initiative <span class="optional-label">(optional)</span></label>
+                    <input id="partner-organisation" type="text" name="Organisation / initiative" autocomplete="organization">
                   </div>
 
                   <div class="form-field full">
-                    <label class="availability">
-                      <input type="checkbox" name="Available on 17 January 2027" value="Yes" required>
-                      <span>Yes, I’m available on 17 January 2027.</span>
-                    </label>
+                    <label for="partner-collaboration">How would you like to collaborate?</label>
+                    <textarea id="partner-collaboration" name="Collaboration proposal" rows="6" required></textarea>
                   </div>
 
                   <div class="form-field full">
                     <label class="availability">
                       <input type="checkbox" name="Contact consent" value="Yes" required>
-                      <span>I agree that my registration details may be used to contact me about this event.</span>
+                      <span>I agree that my details may be used to contact me about this collaboration request.</span>
                     </label>
                   </div>
 
                   <div class="form-field full">
-                    <button class="registration-submit" type="submit">Register</button>
-                    <div id="registration-success" class="registration-success" hidden>
-                      Thank you — your registration has been sent. We’ll contact you by email with the next details.
+                    <button class="registration-submit" type="submit">Send collaboration request</button>
+                    <div id="partner-success" class="registration-success" hidden>
+                      Thank you — your collaboration request has been sent. We’ll contact you by email.
                     </div>
-                    <div class="registration-note">Your registration is confirmed after you receive a reply from Ecology of Attention.</div>
+                    <div class="registration-note">This form is only for partnership and collaboration enquiries.</div>
                   </div>
                 </div>
               </form>
@@ -1870,7 +1946,7 @@
               <div class="partner-meta">Pilot context<br/>Utrecht</div>
             </div>
           </div>
-          <div class="registration-return reveal"><a href="#registration-form">Join the 17 January laboratory</a></div>
+          <div class="registration-return reveal"><a href="#partner-form">Collaborate with Ecology of Attention</a></div>
         </div>
       </section>
 
@@ -1984,35 +2060,9 @@
         kick();
       });
     }
-    const registrationForm = document.getElementById('registration-form');
-    const registrationSubject = document.getElementById('registration-subject');
-    const roleInputs = [...document.querySelectorAll('input[name="Role"]')];
-
-    const updateRegistrationSubject = () => {
-      if (!registrationSubject) return;
-      const selected = roleInputs.find(input => input.checked);
-      const role = selected ? selected.value.toUpperCase() : 'UNSPECIFIED';
-      registrationSubject.value = `Ecology of Attention — ${role} — 17 January 2027`;
-    };
-
-    roleInputs.forEach(input => input.addEventListener('change', updateRegistrationSubject));
-
-    document.querySelectorAll('[data-registration-role]').forEach(link => {
-      link.addEventListener('click', () => {
-        const role = link.dataset.registrationRole;
-        const input = roleInputs.find(item => item.value === role);
-        if (input) {
-          input.checked = true;
-          updateRegistrationSubject();
-        }
-      });
-    });
-
-    if (registrationForm) registrationForm.addEventListener('submit', updateRegistrationSubject);
-
-    const registrationParams = new URLSearchParams(window.location.search);
-    if (registrationParams.get('registered') === '1') {
-      const success = document.getElementById('registration-success');
+    const partnerParams = new URLSearchParams(window.location.search);
+    if (partnerParams.get('partner') === '1') {
+      const success = document.getElementById('partner-success');
       if (success) success.hidden = false;
     }
 
